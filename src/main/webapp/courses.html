@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>可选课程 · 高校选课系统</title>
+    <link rel="stylesheet" href="./css/style.css?v=20261204b">
+</head>
+<body class="page-courses">
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="topbar-brand">
+            <span class="brand-mark" aria-hidden="true">选</span>
+            <div>
+                <h1>可选课程</h1>
+                <p>高校选课系统</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button id="refreshButton" class="btn-ghost" type="button">刷新列表</button>
+            <button id="logoutButton" class="btn-ghost btn-logout" type="button">退出登录</button>
+        </div>
+    </div>
+</header>
+
+<main class="content">
+    <section class="panel">
+        <div class="panel-head">
+            <h2>当前可选课程</h2>
+            <p id="courseSummary" class="panel-sub">正在加载课程数据…</p>
+        </div>
+
+        <div id="notice" class="notice" role="alert" hidden></div>
+
+        <div class="table-wrap">
+            <table class="course-table">
+                <thead>
+                <tr>
+                    <th scope="col">课程编号</th>
+                    <th scope="col">课程名称</th>
+                    <th scope="col">教师姓名</th>
+                    <th scope="col" class="col-num">学分</th>
+                    <th scope="col" class="col-num">课程容量</th>
+                    <th scope="col" class="col-num">剩余名额</th>
+                </tr>
+                </thead>
+                <tbody id="courseBody">
+                <tr class="skeleton-row">
+                    <td colspan="6">
+                        <span class="skeleton"></span>
+                        <span class="skeleton"></span>
+                        <span class="skeleton"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+            <p class="empty-title">暂无可选课程</p>
+            <p class="empty-text">当前所有课程均已满员，请稍后再试。</p>
+        </div>
+    </section>
+
+    <p class="page-note">课程可选条件：剩余名额大于 0。</p>
+</main>
+
+<script src="./js/courses.js?v=20261204b"></script>
+</body>
+</html>

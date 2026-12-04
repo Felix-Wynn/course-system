@@ -1,0 +1,542 @@
+/* ============ 基础 ============ */
+:root {
+    --bg: #eef2f9;
+    --surface: #ffffff;
+    --ink: #1a2333;
+    --ink-soft: #5d6b83;
+    --ink-faint: #8c99ae;
+    --line: #e2e8f2;
+    --brand: #2653d4;
+    --brand-dark: #1b3ea6;
+    --brand-soft: #eaf0ff;
+    --danger: #c0392b;
+    --danger-soft: #fdecea;
+    --warn: #b26b00;
+    --warn-soft: #fff5e5;
+    --ok: #146c43;
+    --ok-soft: #e8f6ee;
+    --radius: 16px;
+    --shadow: 0 24px 60px -30px rgba(24, 44, 92, .45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background-color: var(--bg);
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+/* ============ 登录页 ============ */
+.page-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 22px;
+    background-color: #f4f6fb;
+    background-image:
+        radial-gradient(78% 58% at 50% -12%, rgba(38, 83, 212, .11), transparent 72%),
+        radial-gradient(58% 48% at 102% 112%, rgba(20, 108, 67, .07), transparent 72%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 372px;
+    padding: 42px 34px 34px;
+    background: var(--surface);
+    border: 1px solid rgba(226, 232, 242, .95);
+    border-radius: 22px;
+    box-shadow:
+        0 32px 70px -44px rgba(23, 42, 84, .48),
+        0 1px 2px rgba(23, 42, 84, .04);
+    animation: cardIn .45s cubic-bezier(.22, .8, .3, 1) both;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+}
+
+.auth-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.auth-title {
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+
+.form {
+    margin-top: 30px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #f5f7fc;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+
+.field input::placeholder {
+    color: #a8b3c6;
+}
+
+.field input:hover {
+    background: #f1f4fb;
+}
+
+.field input:focus {
+    outline: none;
+    background: #fff;
+    border-color: rgba(38, 83, 212, .5);
+    box-shadow: 0 0 0 4px rgba(38, 83, 212, .1);
+}
+
+.btn-primary {
+    position: relative;
+    width: 100%;
+    height: 48px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #3163e8, var(--brand));
+    color: #fff;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    cursor: pointer;
+    box-shadow: 0 14px 26px -14px rgba(38, 83, 212, .95);
+    transition: transform .12s, box-shadow .18s, filter .18s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 18px 30px -14px rgba(38, 83, 212, .9);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(38, 83, 212, .22), 0 14px 26px -14px rgba(38, 83, 212, .95);
+}
+
+.btn-primary:disabled {
+    cursor: progress;
+    opacity: .8;
+}
+
+.btn-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    border: 2px solid rgba(255, 255, 255, .45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    vertical-align: -3px;
+    animation: spin .7s linear infinite;
+}
+
+.btn-primary.is-loading .btn-spinner {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.form-message {
+    margin: -2px 0 14px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 13.5px;
+}
+
+.form-message.is-info {
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+/* ============ 课程页 ============ */
+.page-courses {
+    background-image: linear-gradient(180deg, #f7f9fd 0%, var(--bg) 320px);
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 24px;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #3663e0, #1c3f9e);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px -10px rgba(28, 63, 158, .9);
+}
+
+.topbar-brand h1 {
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.topbar-brand p {
+    color: var(--ink-faint);
+    font-size: 12.5px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-ghost {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: color .16s, border-color .16s, background-color .16s;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    border-color: #c4d2ee;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.btn-ghost:disabled {
+    cursor: progress;
+    opacity: .6;
+}
+
+.btn-logout {
+    padding: 8px 14px;
+    color: var(--ink-faint);
+}
+
+.btn-logout:hover:not(:disabled) {
+    border-color: #f0c8c8;
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.content {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 34px 24px 56px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 44px -34px rgba(24, 44, 92, .5);
+    overflow: hidden;
+}
+
+.panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-head h2 {
+    font-size: 17px;
+}
+
+.panel-sub {
+    color: var(--ink-faint);
+    font-size: 13px;
+}
+
+.notice {
+    margin: 18px 26px 0;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+}
+
+.notice.is-error {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.notice.is-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+}
+
+.table-wrap {
+    padding: 6px 10px 10px;
+    overflow-x: auto;
+}
+
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+}
+
+.course-table th,
+.course-table td {
+    padding: 14px 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.course-table thead th {
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .05em;
+}
+
+.course-table tbody tr {
+    border-bottom: 1px solid #f1f4fa;
+    transition: background-color .15s;
+    animation: rowIn .28s ease both;
+}
+
+.course-table tbody tr:last-child {
+    border-bottom: 0;
+}
+
+.course-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.course-table .col-num {
+    text-align: right;
+}
+
+.course-table td.col-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.course-id {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 13.5px;
+    color: var(--brand-dark);
+    letter-spacing: .02em;
+}
+
+.course-name {
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    min-width: 34px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.badge.is-low {
+    background: var(--warn-soft);
+    color: var(--warn);
+}
+
+@keyframes rowIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.empty-state {
+    padding: 54px 26px 62px;
+    text-align: center;
+}
+
+.empty-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.empty-text {
+    margin-top: 6px;
+    color: var(--ink-faint);
+    font-size: 13.5px;
+}
+
+.page-note {
+    margin-top: 14px;
+    color: var(--ink-faint);
+    font-size: 12.5px;
+    text-align: right;
+}
+
+/* 加载骨架 */
+.skeleton-row td {
+    padding: 18px 16px;
+}
+
+.skeleton {
+    display: block;
+    height: 12px;
+    margin: 9px 0;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #eef2f8 25%, #f7f9fd 50%, #eef2f8 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s infinite linear;
+}
+
+.skeleton:nth-child(2) {
+    width: 72%;
+}
+
+.skeleton:nth-child(3) {
+    width: 48%;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 860px) {
+    .auth-card {
+        max-width: 400px;
+        padding: 34px 24px 28px;
+    }
+
+    .panel-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar-inner {
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .topbar-brand {
+        gap: 10px;
+    }
+
+    .topbar-brand p {
+        display: none;
+    }
+
+    .topbar-brand h1 {
+        font-size: 15.5px;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .btn-ghost {
+        padding: 7px 11px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+}

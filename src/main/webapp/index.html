@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 · 选课系统</title>
+    <link rel="stylesheet" href="./css/style.css?v=20261204b">
+</head>
+<body class="page-auth">
+<main class="auth-card">
+    <span class="brand-mark auth-mark" aria-hidden="true">选</span>
+    <h1 class="auth-title">选课系统</h1>
+
+    <form id="loginForm" class="form" novalidate>
+        <div class="field">
+            <label for="studentId">学号</label>
+            <input id="studentId" name="studentId" type="text" inputmode="numeric"
+                   autocomplete="username" placeholder="请输入学号" maxlength="32">
+        </div>
+
+        <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" placeholder="请输入密码" maxlength="64">
+        </div>
+
+        <p id="formMessage" class="form-message" role="alert" hidden></p>
+
+        <button id="loginButton" class="btn-primary" type="submit">
+            <span class="btn-label">登录</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+    </form>
+</main>
+
+<script src="./js/login.js?v=20261204b"></script>
+</body>
+</html>
